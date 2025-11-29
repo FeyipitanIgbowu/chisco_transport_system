@@ -6,3 +6,7 @@ class OccupiedSeatException(InvalidTicketException):
     pass
 class TicketNotFoundException(InvalidTicketException):
     pass
+class VehicleAlreadyExistsException(InvalidTicketException):
+    pass
+class CustomerAlreadyExistsException(InvalidTicketException):
+    pass
