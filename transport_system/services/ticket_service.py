@@ -17,10 +17,10 @@ class TicketService:
             raise InvalidTravelDateException("Please enter a valid travel date")
 
         seat = self.ticket_repo.find_seat_by_number(ticket.seat_number, ticket.vehicle_id)
-        if seat and seat['status'] == Status.BOOKED.value:
+        if seat['status'] == 'occupied':
             raise OccupiedSeatException("Seat is already taken, please select another seat")
 
-        self.ticket_repo.save(ticket.to_dict())
+        self.ticket_repo.save(ticket)
         return ticket
 
     def check_in_ticket(self, ticket_id: str):
@@ -28,9 +28,8 @@ class TicketService:
         if not ticket_data:
             raise TicketNotFoundException("Ticket not found. Please enter a valid ticket ID")
 
-        ticket_data['status'] = Status.CHECKED_IN.value
-        ticket_data['updated_at'] = date.today().isoformat()
-
+        self.ticket_repo.update(ticket_id, {'status': 'checked_in'})
+        self.ticket_repo.update(ticket_id, {'updated_at': date.today().isoformat()})
         self.ticket_repo.save(ticket_data)
         return ticket_data
 
@@ -39,6 +38,7 @@ class TicketService:
         if not ticket_data:
             raise TicketNotFoundException("Ticket not found. Please enter a valid ticket ID")
 
+        self.ticket_repo.update(ticket_id, {'status': 'canceled'})
         ticket_data['status'] = Status.CANCELLED.value
         ticket_data['updated_at'] = date.today().isoformat()
 

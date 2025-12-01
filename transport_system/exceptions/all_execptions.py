@@ -10,3 +10,7 @@ class VehicleAlreadyExistsException(InvalidTicketException):
     pass
 class CustomerAlreadyExistsException(InvalidTicketException):
     pass
+class CustomerDoesNotExistException(InvalidTicketException):
+    pass
+class VehicleUnavailableException(InvalidTicketException):
+    pass

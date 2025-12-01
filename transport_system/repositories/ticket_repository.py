@@ -23,7 +23,7 @@ class TicketRepository:
                 "price": t["price"],
                 "travel_date": t["travel_date"],
                 "seat_number": t["seat_number"],
-                "status": t["status"]
+                "ticket_status": t["status"]
             }
             for t in tickets
         ]
@@ -41,7 +41,7 @@ class TicketRepository:
             "price": ticket_data["price"],
             "travel_date": ticket_data["travel_date"],
             "seat_number": ticket_data["seat_number"],
-            "status": ticket_data["status"]
+            "ticket_status": ticket_data["status"]
         }
 
     def find_by_customer(self, customer_id: str):
